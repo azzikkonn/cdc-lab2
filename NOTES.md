@@ -1,9 +1,21 @@
 # Notes
 
-Team: Your Name, Partner Name
+Team: TODO your name(s)
 
 **How to run my image:**
 
+```bash
+# replace <sha> with the full SHA of the last commit on main
+IMAGE=ghcr.io/azzikkonn/cdc-lab2:<sha> docker compose up
+curl -X POST localhost:8001/say -d '{"text": "hi"}'
+curl localhost:8002/log
+```
+
 **One design decision and why:**
+Each node has one FIFO queue per peer, and chat messages, writes, money and snapshot markers all go through it.
+Items carry a sequence number, the sender retries until the peer confirms, and the receiver ignores numbers it has
+already processed. This gives exactly-once delivery and the FIFO channels that Chandy-Lamport needs. The price is
+that one unconfirmed batch delays everything behind it on that link.
 
 **One bug I had, how I found it, and a link to the commit that fixed it:**
+TODO
