@@ -1,6 +1,6 @@
 # Notes
 
-Team: TODO your name(s)
+Team: TODO Aziz Kayurmin
 
 **How to run my image:**
 
@@ -18,4 +18,4 @@ already processed. This gives exactly-once delivery and the FIFO channels that C
 that one unconfirmed batch delays everything behind it on that link.
 
 **One bug I had, how I found it, and a link to the commit that fixed it:**
-TODO
+/transfer accepted a negative amount, which moved money backwards. Found by reviewing the code with an AI assistant; the tests do not cover it. Fix: <commit link>
