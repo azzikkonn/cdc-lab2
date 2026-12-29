@@ -1,6 +1,6 @@
 # Notes
 
-Team: TODO Aziz Kayurmin
+Team:Aziz Kayurmin
 
 **How to run my image:**
 
