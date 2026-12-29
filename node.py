@@ -211,7 +211,7 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/internal":
             receive(body["from"], body["items"])
         elif self.path == "/transfer":
-            if body["to"] not in ADDRESS:
+            if body["to"] not in ADDRESS or body["amount"] <= 0:
                 return self.reply(400, {"error": "unknown node"})
             transfer(body["to"], body["amount"])
         elif self.path == "/snapshot":
