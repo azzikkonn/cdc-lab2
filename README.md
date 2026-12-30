@@ -33,49 +33,6 @@ chat message. Sending one message to both other nodes is one event. A duplicate 
 Good explanation, with the same algorithms as here: [Kleppmann, Distributed Systems](https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/dist-sys-notes.pdf),
 sections on logical time and broadcast, or his [video](https://www.youtube.com/watch?v=x-D8iFU1d-o).
 
-## Start
-
-1. Click **Fork** on this page. In your fork, open the **Actions** tab and enable workflows.
-2. Clone **your fork**, not the original (Windows: inside WSL Ubuntu, with Docker Desktop running):
-
-```bash
-git clone https://github.com/YOUR-NAME/cdc-lab2.git
-cd cdc-lab2
-```
-
-3. Write a `Dockerfile` that runs `node.py`.
-4. Run the tests for Part 1. They fail, because the server does nothing yet:
-
-```bash
-sudo apt install python3-venv     # Ubuntu / WSL only, once
-./test.sh -k part1
-```
-
-Then do the parts in order. For each part: write the code, run its test, then save and upload your work:
-
-```bash
-git add .
-git commit -m "Part 1: Lamport clock"
-git push
-```
-
-First time with git on this computer? Do this once. GitHub does not accept your password in the terminal, so log in with
-the [GitHub CLI](https://cli.github.com):
-
-```bash
-git config --global user.name "Your Name"
-git config --global user.email "you@example.com"     # visible in your public commits
-gh auth login                                         # choose GitHub.com, HTTPS, login with a browser
-```
-
-`./test.sh` without options runs everything. GitHub runs the same tests after every push: a green check mark next to
-your commit means that all tests passed, a red cross means that something failed (click it to see what).
-
-`node.py` already contains an empty HTTP server. You may use another language if you prefer.
-
-Every copy gets two environment variables: `NODE_ID` (`node-a`) and `PEERS` (`node-b:8000,node-c:8000`). The tests
-only use the requests below, on port 8000, with JSON. How your nodes talk **to each other** is your decision: HTTP,
-gRPC or your `rpc_lib.py` from Lab 1. Keep all data in memory.
 
 ## Part 1: Chat with Lamport clocks
 
